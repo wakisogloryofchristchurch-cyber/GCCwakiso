@@ -1,509 +1,254 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Glory of Christ Church — Wakiso-Kayunga</title>
-  <meta name="description" content="Glory of Christ Church Wakiso-Kayunga, Uganda. A Christ-centered community dedicated to knowing Christ and making Him known.">
-  <link rel="icon" href="elvis.jpg" type="image/jpeg">
-  <link rel="stylesheet" href="style.css">
-  <style>
-    /* ===== HERO SLIDER ===== */
-    .hero {
-      position: relative;
-      height: clamp(380px, 60vh, 620px);
-      overflow: hidden;
-      background: var(--navy);
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | FaceID System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" />
+    <style>
+      body {
+        background-color: #e8edf2;
+        font-family: "Inter", sans-serif;
+      }
+      .nav-card {
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none;
+        border-radius: 15px;
+        background-color: #ffffff;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+      }
+      .nav-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1) !important;
+      }
+      .icon-circle {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 1.8rem;
+      }
+      .bg-soft-danger  { background-color: #fee2e2; color: #dc2626; }
+      .bg-soft-primary { background-color: #e0e7ff; color: #4338ca; }
+      .bg-soft-warning { background-color: #fef3c7; color: #d97706; }
+      .bg-soft-success { background-color: #dcfce7; color: #15803d; }
+    </style>
+  </head>
+  <body class="p-4">
 
-    .hero-slide {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      transition: opacity 0.9s ease;
-    }
+    <!-- ── Header: title LEFT · stats CENTRE · clock RIGHT ── -->
+    <div class="d-flex justify-content-between align-items-start mb-5 flex-wrap gap-3">
 
-    .hero-slide.active { opacity: 1; }
-
-    .hero-slide img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      filter: brightness(0.48);
-    }
-
-    .hero-content {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      color: #fff;
-      padding: 2rem;
-      z-index: 2;
-    }
-
-    .hero-eyebrow {
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--gold-lt);
-      font-weight: 500;
-      margin-bottom: 1rem;
-    }
-
-    .hero-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(1.9rem, 5vw, 3.8rem);
-      font-weight: 700;
-      color: #fff;
-      max-width: 780px;
-      line-height: 1.15;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero-dots {
-      position: absolute;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 8px;
-      z-index: 3;
-    }
-
-    .hero-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.4);
-      cursor: pointer;
-      border: none;
-      transition: var(--trans);
-    }
-
-    .hero-dot.active { background: var(--gold-lt); width: 24px; border-radius: 4px; }
-
-    .hero-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(255,255,255,0.12);
-      border: none;
-      color: #fff;
-      font-size: 1.6rem;
-      width: 46px; height: 46px;
-      border-radius: 50%;
-      cursor: pointer;
-      z-index: 3;
-      transition: var(--trans);
-      display: flex; align-items: center; justify-content: center;
-      backdrop-filter: blur(4px);
-    }
-
-    .hero-arrow:hover { background: rgba(200,146,42,0.6); }
-    .hero-arrow.prev { left: 16px; }
-    .hero-arrow.next { right: 16px; }
-
-    /* ===== VERSE BANNER ===== */
-    .verse-banner {
-      background: var(--navy);
-      color: var(--gold-lt);
-      text-align: center;
-      padding: 1.4rem 2rem;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.1rem;
-      font-style: italic;
-    }
-
-    .verse-banner span {
-      display: block;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.75rem;
-      font-style: normal;
-      color: rgba(255,255,255,0.5);
-      margin-top: 4px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    /* ===== WELCOME ===== */
-    .welcome-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3rem;
-      align-items: center;
-    }
-
-    .welcome-img {
-      border-radius: var(--radius);
-      overflow: hidden;
-      aspect-ratio: 4/3;
-    }
-
-    .welcome-img img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-    }
-
-    .welcome-text .section-title { margin-bottom: 0.5rem; }
-
-    /* ===== SERVICE TIMES ===== */
-    .times-section {
-      background: var(--navy);
-      padding: 4rem 2rem;
-    }
-
-    .times-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    .times-inner .section-tag { color: var(--gold-lt); }
-    .times-inner .section-title { color: #fff; }
-    .times-inner .divider { background: var(--gold); }
-
-    .times-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.2rem;
-      margin-top: 2rem;
-    }
-
-    .time-card {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(200,146,42,0.25);
-      border-radius: var(--radius);
-      padding: 1.6rem;
-      text-align: center;
-      transition: var(--trans);
-    }
-
-    .time-card:hover {
-      background: rgba(200,146,42,0.12);
-      border-color: var(--gold);
-    }
-
-    .time-icon { font-size: 2rem; margin-bottom: 0.6rem; }
-    .time-day  { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--gold-lt); font-weight: 700; }
-    .time-name { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin: 4px 0; }
-    .time-hour { color: rgba(255,255,255,0.5); font-size: 0.82rem; }
-
-    /* ===== LEADERS PREVIEW ===== */
-    .leaders-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.6rem;
-    }
-
-    .leader-card {
-      text-align: center;
-    }
-
-    .leader-card img {
-      width: 120px; height: 120px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--gold);
-      margin: 0 auto 1rem;
-    }
-
-    .leader-role {
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    .leader-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.15rem;
-      color: var(--navy);
-      margin-top: 4px;
-    }
-
-    /* ===== QUICK CONTACT ===== */
-    .contact-strip {
-      background: var(--cream);
-      padding: 3rem 2rem;
-      text-align: center;
-    }
-
-    .contact-strip h2 {
-      font-size: 1.8rem;
-      margin-bottom: 1rem;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      justify-content: center;
-      margin-top: 1.5rem;
-    }
-
-    .contact-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--navy);
-      color: #fff;
-      padding: 10px 22px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: var(--trans);
-    }
-
-    .contact-link:hover { background: var(--gold); color: var(--navy); }
-
-    @media (max-width: 768px) {
-      .welcome-grid { grid-template-columns: 1fr; }
-    }
-  </style>
-</head>
-<body>
-
-<!-- ===== NAVBAR ===== -->
-<nav class="navbar">
-  <a href="index.html" class="nav-brand">
-    <img src="elvis.jpg" alt="Logo" class="nav-logo">
-    <div>
-      <div class="nav-title">Glory of Christ Church</div>
-      <div class="nav-sub">Wakiso-Kayunga, Uganda</div>
-    </div>
-  </a>
-  <div class="nav-links">
-    <a href="index.html" class="active">Home</a>
-    <a href="about.html">About</a>
-    <a href="services.html">Services</a>
-    <a href="contact.html">Contact</a>
-    <a href="contact.html#donate" class="nav-donate">Give</a>
-  </div>
-  <button class="nav-toggle" id="navToggle" aria-label="Open menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
-
-<!-- Mobile Drawer -->
-<div class="nav-overlay" id="navOverlay"></div>
-<div class="nav-drawer" id="navDrawer">
-  <button class="drawer-close" id="drawerClose">✕</button>
-  <nav class="drawer-links">
-    <a href="index.html" class="active">🏠 Home</a>
-    <a href="about.html">✝️ About</a>
-    <a href="services.html">🙏 Services</a>
-    <a href="contact.html">📩 Contact</a>
-    <a href="contact.html#donate">💛 Give / Donate</a>
-    <a href="admin.html">🔒 Admin</a>
-  </nav>
-</div>
-
-<!-- ===== HERO SLIDER ===== -->
-<div class="hero" id="hero">
-  <div class="hero-slide active">
-    <img src="prwrs.jpg" alt="Prayer gathering">
-  </div>
-  <div class="hero-slide">
-    <img src="Pastor1.jpg" alt="Worship">
-  </div>
-  <div class="hero-slide">
-    <img src="sh1.jpg" alt="Church service">
-  </div>
-
-  <div class="hero-content">
-    <p class="hero-eyebrow">Welcome to Glory of Christ Church</p>
-    <h1 class="hero-title" id="heroTitle">Our Vision is to Reveal the Glory of Christ and His Finished Work on the Cross</h1>
-    <a href="about.html" class="btn btn-primary">Learn More</a>
-  </div>
-
-  <button class="hero-arrow prev" id="heroPrev">‹</button>
-  <button class="hero-arrow next" id="heroNext">›</button>
-
-  <div class="hero-dots" id="heroDots"></div>
-</div>
-
-<!-- ===== VERSE BANNER ===== -->
-<div class="verse-banner">
-  "To know Christ and to make Him known."
-  <span>John 4:24 — Where we worship God in spirit and in truth</span>
-</div>
-
-<!-- ===== WELCOME ===== -->
-<section class="section">
-  <div class="welcome-grid">
-    <div class="welcome-img">
-      <img src="prwrs.jpg" alt="Church community in worship">
-    </div>
-    <div class="welcome-text">
-      <span class="section-tag">About Our Church</span>
-      <h2 class="section-title">A Christ-Centered Community</h2>
-      <div class="divider"></div>
-      <p style="color:var(--muted); margin-bottom:1.2rem;">
-        Glory of Christ Church Wakiso-Kayunga is a Spirit-filled, Christ-centered community dedicated to worship, teaching, and outreach. We welcome everyone to join us in fellowship and service as we pursue God together.
-      </p>
-      <p style="color:var(--muted); margin-bottom:1.8rem;">
-        Under the leadership of Pastor Harriet Ndagire Bagonza, we are committed to building lives through the Word of God and empowering believers to impact their communities.
-      </p>
-      <a href="about.html" class="btn btn-outline">Meet Our Leaders →</a>
-    </div>
-  </div>
-</section>
-
-<!-- ===== SERVICE TIMES ===== -->
-<div class="times-section">
-  <div class="times-inner">
-    <span class="section-tag">Join Us</span>
-    <h2 class="section-title">Service Times</h2>
-    <div class="divider"></div>
-    <div class="times-grid">
-      <div class="time-card">
-        <div class="time-icon">🙌</div>
-        <div class="time-day">Sunday</div>
-        <div class="time-name">Worship Service</div>
-        <div class="time-hour">9:00 AM</div>
+      <!-- Title & role badge -->
+      <div>
+        <h1 class="fw-bold text-dark mb-1" style="font-size: 2.5rem">FaceID Management</h1>
+        <p class="text-muted mb-0" style="font-size: 1.1rem">Facial Recognition &amp; Staff Attendance System</p>
+        {% if session.get('role') == 'admin' %}
+          <span class="badge bg-danger mt-2">Admin</span>
+        {% else %}
+          <span class="badge bg-secondary mt-2">Viewer</span>
+        {% endif %}
       </div>
-      <div class="time-card">
-        <div class="time-icon">🕊️</div>
-        <div class="time-day">Tuesday</div>
-        <div class="time-name">Prayer Meeting</div>
-        <div class="time-hour">3:00 PM</div>
+
+      <!-- Stat cards — each with a unique ID -->
+      <div class="d-flex gap-3 flex-wrap">
+        <div class="card border-0 p-3 text-center" style="background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.08); min-width:110px;">
+          <div class="text-muted small mb-1">Total Staff</div>
+          <div id="stat-total" class="fw-bold fs-4 text-dark">--</div>
+        </div>
+        <div class="card border-0 p-3 text-center" style="background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.08); min-width:110px;">
+          <div class="text-muted small mb-1">Present Today</div>
+          <div id="stat-present" class="fw-bold fs-4 text-success">--</div>
+        </div>
+        <div class="card border-0 p-3 text-center" style="background:#fff; box-shadow:0 2px 8px rgba(0,0,0,.08); min-width:110px;">
+          <div class="text-muted small mb-1">Absent Today</div>
+          <div id="stat-absent" class="fw-bold fs-4 text-danger">--</div>
+        </div>
+        <div class="card border-0 shadow-sm p-3 text-center" style="min-width:130px;">
+          <div class="text-muted small mb-1">Last Recognized</div>
+          <div id="stat-last" class="fw-bold" style="font-size:0.85rem; color:#2563eb;">--</div>
+        </div>
       </div>
-      <div class="time-card">
-        <div class="time-icon">📖</div>
-        <div class="time-day">Wednesday</div>
-        <div class="time-name">Bible Study</div>
-        <div class="time-hour">5:00 PM</div>
+
+      <!-- Clock & logout -->
+      <div class="text-end">
+        <div id="clock" class="fw-bold mb-1" style="color:#2563eb; font-size:1.8rem;">--:--:--</div>
+        <div id="date-display" class="text-muted" style="font-size:0.95rem;">--</div>
+        <a href="{{ url_for('logout') }}" class="btn btn-outline-danger btn-sm mt-2">
+          <i class="bi bi-box-arrow-right me-1"></i>Logout
+        </a>
       </div>
-      <div class="time-card">
-        <div class="time-icon">🌙</div>
-        <div class="time-day">Friday</div>
-        <div class="time-name">Overnight Prayers</div>
-        <div class="time-hour">9:00 PM</div>
+
+    </div>
+    <!-- ── End header ── -->
+
+    <!-- ── Nav cards ── -->
+    <div class="row g-4">
+
+      <!-- Live Recognition — always visible -->
+      <div class="col-md-4">
+        <div class="card p-4 text-center shadow-sm nav-card h-100"
+             data-href="popup" data-popup="{{ url_for('live') }}">
+          <div class="icon-circle bg-soft-danger"><i class="bi bi-camera-video-fill"></i></div>
+          <h5 class="fw-bold">Live Recognition</h5>
+          <p class="text-muted small">Open camera stream for real-time identification and logging.</p>
+        </div>
       </div>
+
+      {% if session.get('role') == 'admin' %}
+      <div class="col-md-4">
+        <div class="card p-4 text-center shadow-sm nav-card h-100"
+             data-href="{{ url_for('register_staff') }}">
+          <div class="icon-circle bg-soft-primary"><i class="bi bi-person-plus-fill"></i></div>
+          <h5 class="fw-bold">Register Staff</h5>
+          <p class="text-muted small">Enroll new employees and generate FaceNet biometric embeddings.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-4 text-center shadow-sm nav-card h-100"
+             data-href="{{ url_for('upload_register') }}">
+          <div class="icon-circle bg-soft-warning"><i class="bi bi-cloud-upload-fill"></i></div>
+          <h5 class="fw-bold">Upload Register</h5>
+          <p class="text-muted small">Register staff from existing photos — embeddings saved, photos deleted.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-4 text-center shadow-sm nav-card h-100"
+             data-href="{{ url_for('system_logs') }}">
+          <div class="icon-circle bg-soft-danger"><i class="bi bi-journal-text"></i></div>
+          <h5 class="fw-bold">System Logs</h5>
+          <p class="text-muted small">View all login, registration, deletion and error events.</p>
+        </div>
+      </div>
+      {% endif %}
+
+      <!-- Staff Management — always visible -->
+      <div class="col-md-4">
+        <div class="card p-4 text-center shadow-sm nav-card h-100"
+             data-href="{{ url_for('staff_list') }}">
+          <div class="icon-circle" style="background-color:#ede9fe; color:#7c3aed;">
+            <i class="bi bi-people-fill"></i>
+          </div>
+          <h5 class="fw-bold">Staff Management</h5>
+          <p class="text-muted small">View, edit or remove registered staff and their biometric data.</p>
+        </div>
+      </div>
+
+      <!-- Daily Attendance — always visible -->
+      <div class="col-md-4">
+        <div class="card p-4 text-center shadow-sm nav-card h-100"
+             data-href="{{ url_for('daily_summary') }}">
+          <div class="icon-circle bg-soft-success"><i class="bi bi-calendar-check-fill"></i></div>
+          <h5 class="fw-bold">Daily Attendance</h5>
+          <p class="text-muted small">Review and manage today's entry and exit records.</p>
+        </div>
+      </div>
+
+      <!-- Live Logs — always visible -->
+      <div class="col-md-4">
+        <div class="card p-4 text-center shadow-sm nav-card h-100"
+             data-href="{{ url_for('attendance') }}">
+          <div class="icon-circle bg-soft-primary"><i class="bi bi-activity"></i></div>
+          <h5 class="fw-bold">Live Logs</h5>
+          <p class="text-muted small">View a raw real-time feed of every face detected on network.</p>
+        </div>
+      </div>
+
+      <!-- Analytics Reports — always visible -->
+      <div class="col-md-4">
+        <div class="card p-4 text-center shadow-sm nav-card h-100"
+             data-href="{{ url_for('reports') }}">
+          <div class="icon-circle bg-soft-warning"><i class="bi bi-graph-up-arrow"></i></div>
+          <h5 class="fw-bold">Analytics Reports</h5>
+          <p class="text-muted small">View monthly trends and annual work hour summaries.</p>
+        </div>
+      </div>
+
+      {% if session.get('role') == 'admin' %}
+      <div class="col-md-4">
+        <div class="card p-4 text-center shadow-sm nav-card h-100"
+             data-href="{{ url_for('export_excel') }}">
+          <div class="icon-circle bg-soft-success"><i class="bi bi-file-earmark-excel-fill"></i></div>
+          <h5 class="fw-bold">Export Report</h5>
+          <p class="text-muted small">Generate and download a detailed spreadsheet of all logs.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card p-4 text-center shadow-sm nav-card h-100"
+             data-href="{{ url_for('absent_today') }}">
+          <div class="icon-circle bg-soft-danger"><i class="bi bi-person-x-fill"></i></div>
+          <h5 class="fw-bold">Absent Today</h5>
+          <p class="text-muted small">View all staff who have not checked in today.</p>
+        </div>
+      </div>
+      {% endif %}
+
     </div>
-  </div>
-</div>
+    <!-- ── End nav cards ── -->
 
-<!-- ===== LEADERS PREVIEW ===== -->
-<section class="section">
-  <span class="section-tag">Our Leadership</span>
-  <h2 class="section-title">Meet Our Pastors</h2>
-  <div class="divider"></div>
-  <div class="leaders-grid" id="leadersGrid">
-    <div class="card leader-card" style="padding:1.5rem;">
-      <img src="Pastor1.jpg" alt="Lead Pastor">
-      <div class="leader-role">Lead Pastor</div>
-      <div class="leader-name">Pastor Harriet Ndagire Bagonza</div>
-    </div>
-    <div class="card leader-card" style="padding:1.5rem;">
-      <img src="Kaates.jpg" alt="Co-Pastors">
-      <div class="leader-role">Co-Pastors</div>
-      <div class="leader-name">Mr & Mrs Kaate Godfrey</div>
-    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-    <div class="card leader-card" style="padding:1.5rem;">
-      <img src="sh1.jpg" alt="Youth Pastor">
-      <div class="leader-role">Youth Pastor</div>
-      <div class="leader-name">Pastor Sharif Muwanguzi</div>
-    </div>
-  </div>
-  <div style="text-align:center; margin-top:2.5rem;">
-    <a href="about.html" class="btn btn-navy">View All Leaders</a>
-  </div>
-</section>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
 
-<!-- ===== CONTACT STRIP ===== -->
-<div class="contact-strip">
-  <h2>We'd Love to Hear From You</h2>
-  <p style="color:var(--muted);">Reach out, visit us, or support our ministry.</p>
-  <div class="contact-links">
-    <a href="tel:+256700592303" class="contact-link">📞 +256 700 592 303</a>
-    <a href="mailto:wakisogloryofchristchurch@gmail.com" class="contact-link">✉️ Email Us</a>
-    <a href="contact.html#donate" class="contact-link" style="background:var(--gold); color:var(--navy);">💛 Donate</a>
-  </div>
-</div>
+        // ── Navigation ──────────────────────────────────────────────────────
+        document.querySelectorAll(".nav-card").forEach((card) => {
+          card.addEventListener("click", function () {
+            const url   = this.getAttribute("data-href");
+            const popup = this.getAttribute("data-popup");
+            if (url === "popup" && popup) {
+              window.open(popup, "LiveFeed",
+                "width=860,height=640,resizable=yes,scrollbars=no,toolbar=no,menubar=no,location=no");
+            } else if (url) {
+              this.style.opacity = "0.6";
+              window.location.href = url;
+            }
+          });
+        });
 
-<!-- ===== FOOTER ===== -->
-<footer class="site-footer">
-  <div class="footer-grid">
-    <div class="footer-col">
-      <h4>Glory of Christ Church</h4>
-      <p>A place of worship, fellowship, and transformation in Wakiso-Kayunga, Uganda.</p>
-    </div>
-    <div class="footer-col">
-      <h4>Pages</h4>
-      <a href="index.html">Home</a>
-      <a href="about.html">About & Leaders</a>
-      <a href="services.html">Services & Events</a>
-      <a href="contact.html">Contact & Give</a>
-    </div>
-    <div class="footer-col">
-      <h4>Service Times</h4>
-      <p>Sunday: 9:00 AM</p>
-      <p>Tuesday: 3:00 PM</p>
-      <p>Wednesday: 5:00 PM</p>
-      <p>Friday: 9:00 PM</p>
-    </div>
-    <div class="footer-col">
-      <h4>Contact</h4>
-      <a href="tel:+256700592303">📞 +256 700 592 303</a>
-      <a href="mailto:wakisogloryofchristchurch@gmail.com">✉️ Email Us</a>
-      <p>📍 Wakiso-Kayunga, Nayasa Road, Uganda</p>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    <p>&copy; <span id="year"></span> Glory of Christ Church Wakiso-Kayunga &nbsp;·&nbsp; All Rights Reserved</p>
-    <p style="margin-top:6px; font-size:0.72rem; color:rgba(255,255,255,0.25);">Designed &amp; Built by <a href="#" style="color:rgba(200,146,42,0.6); font-weight:600; transition:color 0.2s;" onmouseover="this.style.color='#e8b84b'" onmouseout="this.style.color='rgba(200,146,42,0.6)'">Lvis Technologies</a></p>
-  </div>
-</footer>
+        // ── Clock ────────────────────────────────────────────────────────────
+        function updateDateTime() {
+          const now = new Date();
+          const clockEl = document.getElementById("clock");
+          if (clockEl) {
+            clockEl.innerText = now.toLocaleTimeString("en-US", {
+              hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true,
+            });
+          }
+          const dateEl = document.getElementById("date-display");
+          if (dateEl) {
+            dateEl.innerText = now.toLocaleDateString("en-US", {
+              weekday: "long", year: "numeric", month: "long", day: "numeric",
+            });
+          }
+        }
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
 
-<script>
-  // ===== NAVBAR MOBILE =====
-  const toggle   = document.getElementById('navToggle');
-  const drawer   = document.getElementById('navDrawer');
-  const overlay  = document.getElementById('navOverlay');
-  const closeBtn = document.getElementById('drawerClose');
-  const openDrawer  = () => { drawer.classList.add('open'); overlay.classList.add('open'); };
-  const closeDrawer = () => { drawer.classList.remove('open'); overlay.classList.remove('open'); };
-  toggle.addEventListener('click', openDrawer);
-  closeBtn.addEventListener('click', closeDrawer);
-  overlay.addEventListener('click', closeDrawer);
+        // ── Stats (polled every 5 s) ─────────────────────────────────────────
+        function updateStats() {
+          fetch("/api/dashboard_stats")
+            .then((res) => res.json())
+            .then((data) => {
+              document.getElementById("stat-total").innerText   = data.total;
+              document.getElementById("stat-present").innerText = data.present;
+              document.getElementById("stat-absent").innerText  = data.absent;
+              document.getElementById("stat-last").innerText    = data.last_seen;
+            })
+            .catch(() => {});
+        }
+        setInterval(updateStats, 5000);
+        updateStats();
 
-  // ===== HERO SLIDER =====
-  const slides    = document.querySelectorAll('.hero-slide');
-  const dotsWrap  = document.getElementById('heroDots');
-  const titles    = [
-    "Our Vision is to Reveal the Glory of Christ and His Finished Work on the Cross",
-    "To Know Christ and to Make Him Known",
-    "Building Lives Through the Word of God"
-  ];
-  let current = 0;
-
-  // Build dots
-  slides.forEach((_, i) => {
-    const d = document.createElement('button');
-    d.className = 'hero-dot' + (i === 0 ? ' active' : '');
-    d.addEventListener('click', () => goTo(i));
-    dotsWrap.appendChild(d);
-  });
-
-  function goTo(n) {
-    slides[current].classList.remove('active');
-    dotsWrap.children[current].classList.remove('active');
-    current = (n + slides.length) % slides.length;
-    slides[current].classList.add('active');
-    dotsWrap.children[current].classList.add('active');
-    document.getElementById('heroTitle').textContent = titles[current];
-  }
-
-  document.getElementById('heroPrev').addEventListener('click', () => goTo(current - 1));
-  document.getElementById('heroNext').addEventListener('click', () => goTo(current + 1));
-  const autoSlide = setInterval(() => goTo(current + 1), 6000);
-
-  // ===== FOOTER YEAR =====
-  document.getElementById('year').textContent = new Date().getFullYear();
-</script>
-</body>
+      });
+    </script>
+  </body>
 </html>
