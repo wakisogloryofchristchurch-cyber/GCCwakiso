@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wakisogloryofchristchurch-cyber.github.io/GCCwakiso/sitemap.xml
