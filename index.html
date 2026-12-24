@@ -57,6 +57,7 @@
   "employee": [
     {"@type": "Person", "name": "Harriet Ndagire Bagonza", "jobTitle": "Lead Pastor"},
     {"@type": "Person", "name": "Kaate Godfrey", "jobTitle": "Co-Pastor"},
+    {"@type": "Person", "name": "Pastor Mugenyi", "jobTitle": "Co-Pastor"},
     {"@type": "Person", "name": "Sharif Muwanguzi", "jobTitle": "Youth Pastor"}
   ]
 }
@@ -181,7 +182,7 @@ th:nth-child(4),td:nth-child(4){display:none}
     <h2>Service times</h2>
     <ul><li>Sunday: Worship Service, 9:00 AM</li><li>Tuesday: Prayer Meeting, 3:00 PM</li><li>Wednesday: Bible Study, 5:00 PM</li><li>Friday: Overnight Prayers, 9:00 PM</li></ul>
     <h2>Our pastors</h2>
-    <p>Pastor Harriet Ndagire Bagonza (Lead Pastor), Mr and Mrs Kaate Godfrey (Co-Pastors), Pastor Sharif Muwanguzi (Youth Pastor).</p>
+    <p>Pastor Harriet Ndagire Bagonza (Lead Pastor), Mr and Mrs Kaate Godfrey (Co-Pastors), Pastor Mugenyi (Co-Pastor), Pastor Sharif Muwanguzi (Youth Pastor).</p>
     <h2>Contact</h2>
     <p>Nayasa Road, Wakiso-Kayunga, Wakiso District, Uganda<br>Phone: +256 700 592 303<br>Email: wakisogloryofchristchurch@gmail.com</p>
     <p>Please enable JavaScript to view the full website.</p>
@@ -236,11 +237,12 @@ function Nav({ route }) {
     <button class="burger" aria-expanded=${open} aria-controls="menu" onClick=${() => setOpen(!open)}>${open ? "Close" : "Menu"}</button>
     <nav id="menu" class=${"links" + (open ? " open" : "")} aria-label="Main">
       ${PAGES.map(([k, n]) => html`<a key=${k} href=${"#" + k} onClick=${() => setOpen(false)} aria-current=${route === k ? "page" : undefined}>${n}</a>`)}
+      <a href="glory-tv/">Glory TV</a>
       <a class="give" href="#contact" onClick=${() => setOpen(false)}>Give</a>
     </nav></header>`;
 }
 
-const IMG = {"logo": "elvis.jpg", "prwrs": "prwrs.jpg", "pastor1": "pastor1.jpg", "kaates": "kaates.jpg", "sh1": "sh1.jpg"};
+const IMG = {"logo": "elvis.jpg", "prwrs": "prwrs.jpg", "pastor1": "pastor1.jpg", "kaates": "kaates.jpg", "mugenyi": "mugenyi.jpg", "sh1": "sh1.jpg"};
 const PHOTOS = [IMG.prwrs, IMG.pastor1, IMG.sh1];
 function Slides() {
   const [i, setI] = useState(0);
@@ -272,7 +274,7 @@ function Home() {
     <${Leaders} /></main>`;
 }
 
-const LEADERS = [["Lead Pastor", "Pastor Harriet Ndagire Bagonza", "pastor1"], ["Co-Pastors", "Mr and Mrs Kaate Godfrey", "kaates"], ["Youth Pastor", "Pastor Sharif Muwanguzi", "sh1"]];
+const LEADERS = [["Lead Pastor", "Pastor Harriet Ndagire Bagonza", "pastor1"], ["Co-Pastors", "Mr and Mrs Kaate Godfrey", "kaates"], ["Co-Pastor", "Pastor Mugenyi", "mugenyi"], ["Youth Pastor", "Pastor Sharif Muwanguzi", "sh1"]];
 function Leaders() {
   return html`<section class="wrap"><h2>Meet our pastors</h2><div class="grid">
     ${LEADERS.map(l => html`<div key=${l[1]} class="card"><img class="photo" src=${IMG[l[2]]} alt=${l[1]} loading="lazy" /><div class="role">${l[0]}</div><h3>${l[1]}</h3></div>`)}</div></section>`;
