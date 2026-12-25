@@ -237,12 +237,12 @@ function Nav({ route }) {
     <button class="burger" aria-expanded=${open} aria-controls="menu" onClick=${() => setOpen(!open)}>${open ? "Close" : "Menu"}</button>
     <nav id="menu" class=${"links" + (open ? " open" : "")} aria-label="Main">
       ${PAGES.map(([k, n]) => html`<a key=${k} href=${"#" + k} onClick=${() => setOpen(false)} aria-current=${route === k ? "page" : undefined}>${n}</a>`)}
-      <a href="glory-tv/">Glory TV</a>
+      <a href="https://elvis-2002.github.io/glory-tv/">Glory TV</a>
       <a class="give" href="#contact" onClick=${() => setOpen(false)}>Give</a>
     </nav></header>`;
 }
 
-const IMG = {"logo": "elvis.jpg", "prwrs": "prwrs.jpg", "pastor1": "pastor1.jpg", "kaates": "kaates.jpg", "mugenyi": "mugenyi.jpg", "sh1": "sh1.jpg"};
+const IMG = {"logo": "elvis.jpg", "prwrs": "prwrs.jpg", "pastor1": "pastor1.jpg", "kaates": "kaates.jpg", "mugenyi": "public/images/mugenyi.jpeg", "sh1": "sh1.jpg"};
 const PHOTOS = [IMG.prwrs, IMG.pastor1, IMG.sh1];
 function Slides() {
   const [i, setI] = useState(0);
